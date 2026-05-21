@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Plombier - Jhon Fernand</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+<header>
+        <div class="logo">Jhon Fernand</div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À Propos</a></li>
+                <!-- On change le #services pour aller vers la vraie page -->
+                <li><a href="services.html">Services & Tarifs</a></li>
+                <li><a href="contact.html">Contact & Devis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="accueil" class="hero">
+        <h1>Plombier Chauffagiste à Paris</h1>
+        <p>Dépannage rapide, installation et rénovation. Devis gratuit.</p>
+        <a href="tel:0600000000" class="btn-tel">Appeler le 06 00 00 00 00</a>
+    </section>
+    <section id="a-propos">
+        <h2>Qui suis-je ?</h2>
+        
+        <div class="a-propos-conteneur">
+            <div class="a-propos-texte">
+                <p>
+                    Bonjour, je suis Jhon Fernand, artisan plombier installé à Paris depuis 21 ans. 
+                    Spécialisé dans le dépannage d'urgence et la rénovation de salles de bain, 
+                    je mets mon savoir-faire au service des particuliers et des professionnels. 
+                    Mon engagement : un travail soigné, des tarifs transparents et une intervention rapide.
+                </p>
+            </div>
+
+            <div class="a-propos-diaporama">
+                <img src="images/1.jpg" alt="Intervention plomberie" class="diapo-img active">
+                <img src="images/2.jpg" alt="Rénovation salle de bain" class="diapo-img">
+                <img src="images/3.jpg" alt="Outils de plomberie" class="diapo-img">
+                <img src="images/4.jpg" alt="Rénovation salle de bain" class="diapo-img">
+                <img src="images/5.jpg" alt="Outils de plomberie" class="diapo-img">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jhon Fernand - Tous droits réservés.</p>
+    </footer>
+
+</body>
+<script>
+        // Sélectionne toutes les images du diaporama
+        const images = document.querySelectorAll('.diapo-img');
+        let indexCourant = 0;
+
+        function changerImage() {
+            // Enlève la classe 'active' de l'image actuelle (elle devient invisible)
+            images[indexCourant].classList.remove('active');
+
+            // Passe à l'image suivante (et revient à 0 si on est à la fin)
+            indexCourant = (indexCourant + 1) % images.length;
+
+            // Ajoute la classe 'active' à la nouvelle image (elle apparaît en fondu)
+            images[indexCourant].classList.add('active');
+        }
+
+        // Lance la fonction changerImage toutes les 3500 millisecondes (3.5 secondes)
+        setInterval(changerImage, 3500);
+    </script>
+</body>
+</html>
